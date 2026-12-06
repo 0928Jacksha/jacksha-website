@@ -101,6 +101,9 @@
           <p class="meta photo-method-main" data-i18n="page.hero_intro">
             Photographs made in transit, with attention to silence, distance, and passing human traces.
           </p>
+          <p class="meta photo-method-secondary" data-i18n="page.gallery_intro">
+            A sequenced edit from the larger archive, with slower transitions between anchor images.
+          </p>
           <p class="meta photo-method-coda" data-i18n="page.method_note">
             Each frame is chosen for rhythm before novelty.
           </p>
@@ -113,38 +116,39 @@
           <p class="meta photo-gallery-intro" data-i18n="page.gallery_intro">
             A sequenced edit from the larger archive, with slower transitions between anchor images.
           </p>
-          <div class="print-deck" data-print-deck role="group" aria-label="Selected photographs" data-i18n-attr="aria-label:common.print_group">
-            <div class="print-stage">
-              <figure class="print-card" id="work-silence">
-                <img src="../assets/images/photo1-optimized.jpg" width="1600" height="1115" alt="Black-and-white landscape of rolling hills under layered clouds" draggable="false" decoding="async" loading="lazy">
-                <figcaption>Silence I</figcaption>
-              </figure>
-              <figure class="print-card" id="quiet-courtyard">
-                <img src="../assets/images/photo3-optimized.jpg" width="1600" height="1200" alt="Temple eaves beside a tall tree in bright daylight" draggable="false" decoding="async" loading="lazy">
-                <figcaption>Quiet Courtyard</figcaption>
-              </figure>
-              <figure class="print-card" id="work-distance">
-                <img src="../assets/images/photo4-optimized.jpg" width="1600" height="900" alt="City skyline and bridge seen from the road" draggable="false" decoding="async" loading="lazy">
-                <figcaption>Bridge and Haze</figcaption>
-              </figure>
-              <figure class="print-card" id="blue-hour">
-                <img src="../assets/images/photo5-optimized.jpg" width="1600" height="996" alt="Open water and purple evening sky at sunset" draggable="false" decoding="async" loading="lazy">
-                <figcaption>Blue Hour Crossing</figcaption>
-              </figure>
-            </div>
-            <div class="print-controls" hidden>
-              <div class="print-info" aria-live="polite" aria-atomic="true"><span class="print-count"></span><span class="print-title"></span></div>
-              <span class="print-hint" data-i18n="common.print_hint">Swipe or drag</span>
-              <div class="print-buttons">
-                <button type="button" data-step="-1" aria-label="Previous photograph" data-i18n-attr="aria-label:common.print_prev">←</button>
-                <button type="button" data-step="1" aria-label="Next photograph" data-i18n-attr="aria-label:common.print_next">→</button>
-              </div>
-            </div>
-          </div>
           <div class="gallery-editorial">
+            <figure id="work-silence" class="gallery-item gallery-item--anchor">
+              <img
+                src="../assets/images/photo1-optimized.jpg"
+                alt="Black-and-white landscape of rolling hills under layered clouds"
+                width="1600"
+                height="1115"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+              />
+              <figcaption class="gallery-item-meta">Silence I</figcaption>
+            </figure>
+            <figure id="quiet-courtyard" class="gallery-item gallery-item--tall">
+              <img src="../assets/images/photo3-optimized.jpg" alt="Temple eaves beside a tall tree in bright daylight" width="1600" height="1200" loading="lazy" decoding="async" />
+              <figcaption class="gallery-item-meta">Quiet Courtyard</figcaption>
+            </figure>
+            <figure id="work-distance" class="gallery-item gallery-item--wide">
+              <img src="../assets/images/photo4-optimized.jpg" alt="City skyline and bridge seen from the road" width="1600" height="900" loading="lazy" decoding="async" />
+              <figcaption class="gallery-item-meta">Bridge and Haze</figcaption>
+            </figure>
+            <div class="gallery-pause">
+              <p class="meta" data-i18n="page.gallery_pause">
+                Photographs made between departures and arrivals, across cities and mountain roads.
+              </p>
+            </div>
             <figure id="work-night" class="gallery-item gallery-item--panoramic">
               <img src="../assets/images/photo7-optimized.jpg" alt="Cloudy skyline at dusk over the water" width="1600" height="638" loading="lazy" decoding="async" />
               <figcaption class="gallery-item-meta">Harbor Weather</figcaption>
+            </figure>
+            <figure id="blue-hour" class="gallery-item">
+              <img src="../assets/images/photo5-optimized.jpg" alt="Open water and purple evening sky at sunset" width="1600" height="996" loading="lazy" decoding="async" />
+              <figcaption class="gallery-item-meta">Blue Hour Crossing</figcaption>
             </figure>
             <figure class="gallery-item">
               <img src="../assets/images/photo6-optimized.jpg" alt="Stone wall and mountain valley under heavy clouds" width="1600" height="1200" loading="lazy" decoding="async" />
@@ -234,6 +238,39 @@
         </div>
       </section>
 
+      <section class="section section-emphasis" aria-labelledby="photo-slideshow-title">
+        <div class="container">
+          <h2 id="photo-slideshow-title" data-i18n="common.print_slideshow">Photo slideshow</h2>
+            <div class="print-deck" data-print-deck role="group" aria-label="Selected photographs" data-i18n-attr="aria-label:common.print_group">
+              <div class="print-stage">
+                <figure class="print-card" id="print-work-silence" data-print-fragment="work-silence">
+                  <img src="../assets/images/photo1-optimized.jpg" width="1600" height="1115" alt="Black-and-white landscape of rolling hills under layered clouds" draggable="false" decoding="async" loading="lazy">
+                  <figcaption>Silence I</figcaption>
+                </figure>
+                <figure class="print-card" id="print-quiet-courtyard" data-print-fragment="quiet-courtyard">
+                  <img src="../assets/images/photo3-optimized.jpg" width="1600" height="1200" alt="Temple eaves beside a tall tree in bright daylight" draggable="false" decoding="async" loading="lazy">
+                  <figcaption>Quiet Courtyard</figcaption>
+                </figure>
+                <figure class="print-card" id="print-work-distance" data-print-fragment="work-distance">
+                  <img src="../assets/images/photo4-optimized.jpg" width="1600" height="900" alt="City skyline and bridge seen from the road" draggable="false" decoding="async" loading="lazy">
+                  <figcaption>Bridge and Haze</figcaption>
+                </figure>
+                <figure class="print-card" id="print-blue-hour" data-print-fragment="blue-hour">
+                  <img src="../assets/images/photo5-optimized.jpg" width="1600" height="996" alt="Open water and purple evening sky at sunset" draggable="false" decoding="async" loading="lazy">
+                  <figcaption>Blue Hour Crossing</figcaption>
+                </figure>
+              </div>
+              <div class="print-controls" hidden>
+                <div class="print-info" aria-live="polite" aria-atomic="true"><span class="print-count"></span><span class="print-title"></span></div>
+                <span class="print-hint" data-i18n="common.print_hint">Swipe or drag</span>
+                <div class="print-buttons">
+                  <button type="button" data-step="-1" aria-label="Previous photograph" data-i18n-attr="aria-label:common.print_prev">←</button>
+                  <button type="button" data-step="1" aria-label="Next photograph" data-i18n-attr="aria-label:common.print_next">→</button>
+                </div>
+              </div>
+            </div>
+          </div>
+      </section>
     </main>
 
     <footer class="site-footer">

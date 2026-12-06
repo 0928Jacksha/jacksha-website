@@ -53,7 +53,7 @@ function initPrintDeck(deck) {
   }
 
   function selectFragment() {
-    const match = cards.findIndex(card => "#" + card.id === location.hash);
+    const match = cards.findIndex(card => "#" + (card.dataset.printFragment || card.id) === location.hash);
     if (match >= 0) show(match);
   }
 

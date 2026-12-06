@@ -21,6 +21,7 @@
         lang_zh: "中文",
         menu_open: "Menu",
         print_group: "Selected photographs",
+        print_slideshow: "Photo slideshow",
         print_hint: "Swipe or drag",
         print_prev: "Previous photograph",
         print_next: "Next photograph",
@@ -105,7 +106,7 @@
           visual_copy_b: "And the way you see the world is never quite the same again.",
           globe_jump: "Explore the globe",
           globe_title: "Travel Footprint",
-          globe_intro: "Drag to explore. Scroll or pinch to zoom. Choose a place to see it from 50 km above.",
+          globe_intro: "A focused globe of places I have visited, with a few locations that reshaped my perspective.",
           globe_panel_kicker: "Selected place",
           globe_panel_title_default: "Choose a location",
           globe_panel_body_default: "Hover to preview. Click to open a short note.",
@@ -353,6 +354,7 @@
         lang_zh: "中文",
         menu_open: "菜单",
         print_group: "精选摄影",
+        print_slideshow: "摄影幻灯片",
         print_hint: "横滑或拖动",
         print_prev: "上一张照片",
         print_next: "下一张照片",
@@ -432,7 +434,7 @@
           visual_copy_b: "行万里路",
           globe_jump: "探索地球仪",
           globe_title: "旅行足迹",
-          globe_intro: "拖动探索地球，滚轮或双指缩放。选择一个地点，即可从离地 50 公里处俯瞰。",
+          globe_intro: "用一个克制的地球仪呈现我到访过的地点，以及几处真正改变我视角的坐标",
           globe_panel_kicker: "已选择地点",
           globe_panel_title_default: "选择一个地点",
           globe_panel_body_default: "悬停预览，点击查看简短记录",
@@ -878,6 +880,37 @@
     window.addEventListener("scroll", requestUpdate, { passive: true });
     window.addEventListener("resize", requestUpdate);
     updateState();
+  }
+
+  function initRevealMotion() {
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const targets = document.querySelectorAll(
+      ".hero h1, .hero .meta, .section h2, .section .card, .gallery-item, .gallery-full-item"
+    );
+
+    if (!targets.length) return;
+
+    targets.forEach((target, index) => {
+      target.classList.add("reveal-item");
+      target.style.setProperty("--reveal-delay", `${Math.min(index % 6, 5) * 38}ms`);
+    });
+
+    const observer = new IntersectionObserver(
+      (entries, io) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        });
+      },
+      {
+        threshold: 0.14,
+        rootMargin: "0px 0px -8% 0px"
+      }
+    );
+
+    targets.forEach((target) => observer.observe(target));
   }
 
   function settleImageState(image, card) {
@@ -1443,6 +1476,7 @@
     initContactEmailCopy();
     runWhenIdle(() => {
       initInlineGalleryImagePolish();
+      initRevealMotion();
       initSocialCards();
     });
   });
