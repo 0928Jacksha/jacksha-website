@@ -59,9 +59,10 @@
       }
     </script>
     <link rel="preload" as="image" href="../assets/images/travel-visual-a.jpg" />
-    <link rel="stylesheet" href="../assets/css/main.css?v=20260325-18" />
+    <link rel="stylesheet" href="../assets/css/main.css?v=20261201-archive" />
+    <link rel="stylesheet" href="../assets/css/travel-earth.css" />
   </head>
-  <body data-page="travel" data-travel-globe-src="../assets/js/travel-globe.bundle.js?v=20260409-globefix-final1">
+  <body data-page="travel" data-travel-globe-src="../assets/js/travel-globe.bundle.js?v=20261118-terrain1">
     <a class="skip-link" href="#main" data-i18n="common.skip">Skip to content</a>
     <header class="site-header">
       <div class="container">
@@ -89,21 +90,33 @@
           <div class="travel-visual-color" aria-hidden="true"></div>
           <p class="travel-visual-copy travel-visual-copy-a" aria-hidden="true" data-i18n="page.visual_copy_a">Once you leave, distance becomes quietly familiar</p>
           <p class="travel-visual-copy travel-visual-copy-b" aria-hidden="true" data-i18n="page.visual_copy_b">Things begin to shift.</p>
+          <a class="visual-jump" href="#travel-map"><span data-i18n="page.globe_jump">Explore the globe</span><span aria-hidden="true">↓</span></a>
         </div>
       </section>
 
-      <section class="section section-globe" data-travel-globe-section>
+      <section id="travel-map" class="section section-globe" data-travel-globe-section>
         <div class="container">
           <h2 data-i18n="page.globe_title">Travel Footprint</h2>
-          <p class="meta" data-i18n="page.globe_intro">A focused globe of places I have visited, with a few locations that reshaped my perspective.</p>
-          <div class="travel-globe-shell" data-travel-globe-shell>
+          <p class="meta" data-i18n="page.globe_intro">Drag to explore. Scroll or pinch to zoom. Choose a place to see it from 50 km above.</p>
+          <div class="travel-globe-shell atlas" id="earth" data-travel-globe-shell>
             <div class="travel-globe-stage" data-travel-globe></div>
-            <div class="travel-globe-tooltip" data-travel-globe-tooltip hidden></div>
-            <aside class="travel-globe-panel" data-travel-globe-panel>
-              <p class="panel-kicker" data-i18n="page.globe_panel_kicker">Selected place</p>
-              <h3 data-travel-panel-title data-i18n="page.globe_panel_title_default">Choose a location</h3>
-              <p class="meta" data-travel-panel-body data-i18n="page.globe_panel_body_default">Hover to preview. Click to open a short note.</p>
-              <a href="#" data-travel-panel-link hidden data-i18n="page.globe_panel_link">Open note</a>
+            <div class="atlas-labels" data-map-labels></div>
+            <div class="atlas-tools" hidden>
+              <select data-places aria-label="Find a visited place"></select>
+              <div class="atlas-buttons">
+                <button type="button" data-action="in" aria-label="Zoom in">+</button>
+                <button type="button" data-action="out" aria-label="Zoom out">−</button>
+                <button type="button" data-action="tilt">Tilt</button>
+                <button type="button" data-action="home">Globe</button>
+                <button type="button" data-action="suv">SUV</button>
+              </div>
+            </div>
+            <p class="atlas-status" role="status" data-status>Loading Earth…</p>
+            <output class="atlas-altitude" data-altitude aria-live="off"></output>
+            <aside class="travel-globe-panel" data-travel-globe-panel hidden>
+              <button class="atlas-close" type="button" data-action="close" aria-label="Close">×</button>
+              <h3 data-travel-panel-title></h3>
+              <p class="meta" data-travel-panel-body></p>
             </aside>
           </div>
         </div>
@@ -116,15 +129,15 @@
             <article class="card visited-continent-card">
               <h3><span class="continent-en">Africa</span><span class="continent-zh">非洲</span></h3>
               <ul class="visited-country-list" role="list">
-                <li data-country-id="egypt">
+                <li data-country-id="egypt" data-lat="26.8" data-lon="30.8">
                   <span class="country-en">🇪🇬 Arab Republic of Egypt</span>
                   <span class="country-zh">🇪🇬 阿拉伯埃及共和国</span>
                 </li>
-                <li data-country-id="libya">
+                <li data-country-id="libya" data-lat="27.0" data-lon="17.0">
                   <span class="country-en">🇱🇾 State of Libya</span>
                   <span class="country-zh">🇱🇾 利比亚国</span>
                 </li>
-                <li data-country-id="morocco">
+                <li data-country-id="morocco" data-lat="31.8" data-lon="-7.1">
                   <span class="country-en">🇲🇦 Kingdom of Morocco</span>
                   <span class="country-zh">🇲🇦 摩洛哥王国</span>
                 </li>
@@ -133,11 +146,11 @@
             <article class="card visited-continent-card">
               <h3><span class="continent-en">North America</span><span class="continent-zh">北美洲</span></h3>
               <ul class="visited-country-list" role="list">
-                <li data-country-id="bahamas">
+                <li data-country-id="bahamas" data-lat="25.077" data-lon="-77.342">
                   <span class="country-en">🇧🇸 Commonwealth of The Bahamas</span>
                   <span class="country-zh">🇧🇸 巴哈马联邦</span>
                 </li>
-                <li data-country-id="bvi">
+                <li data-country-id="bvi" data-lat="18.425" data-lon="-64.619">
                   <span class="country-en">🇻🇬 Virgin Islands (British)</span>
                   <span class="country-zh">🇻🇬 英属维尔京群岛</span>
                 </li>
@@ -146,171 +159,171 @@
             <article class="card visited-continent-card is-europe is-wide">
               <h3><span class="continent-en">Europe</span><span class="continent-zh">欧洲</span></h3>
               <ul class="visited-country-list" role="list">
-                <li data-country-id="finland">
+                <li data-country-id="finland" data-lat="64.5" data-lon="26.0">
                   <span class="country-en">🇫🇮 Republic of Finland</span>
                   <span class="country-zh">🇫🇮 芬兰共和国</span>
                 </li>
-                <li data-country-id="sweden">
+                <li data-country-id="sweden" data-lat="62.0" data-lon="15.0">
                   <span class="country-en">🇸🇪 Kingdom of Sweden</span>
                   <span class="country-zh">🇸🇪 瑞典王国</span>
                 </li>
-                <li data-country-id="norway">
+                <li data-country-id="norway" data-lat="61.0" data-lon="8.0">
                   <span class="country-en">🇳🇴 Kingdom of Norway</span>
                   <span class="country-zh">🇳🇴 挪威王国</span>
                 </li>
-                <li data-country-id="uk">
+                <li data-country-id="uk" data-lat="54.8" data-lon="-3.0">
                   <span class="country-en">🇬🇧 United Kingdom of Great Britain and Northern Ireland</span>
                   <span class="country-zh">🇬🇧 大不列颠及北爱尔兰联合王国</span>
                 </li>
-                <li data-country-id="france">
+                <li data-country-id="france" data-lat="49.52" data-lon="5.769">
                   <span class="country-en">🇫🇷 French Republic</span>
                   <span class="country-zh">🇫🇷 法兰西共和国</span>
                 </li>
-                <li data-country-id="spain">
+                <li data-country-id="spain" data-lat="40.416" data-lon="-3.704">
                   <span class="country-en">🇪🇸 Kingdom of Spain</span>
                   <span class="country-zh">🇪🇸 西班牙王国</span>
                 </li>
-                <li data-country-id="portugal">
+                <li data-country-id="portugal" data-lat="38.718" data-lon="-9.144">
                   <span class="country-en">🇵🇹 Portuguese Republic</span>
                   <span class="country-zh">🇵🇹 葡萄牙共和国</span>
                 </li>
-                <li data-country-id="italy">
+                <li data-country-id="italy" data-lat="41.903" data-lon="12.496">
                   <span class="country-en">🇮🇹 Italian Republic</span>
                   <span class="country-zh">🇮🇹 意大利共和国</span>
                 </li>
-                <li data-country-id="albania">
+                <li data-country-id="albania" data-lat="41.2" data-lon="20.2">
                   <span class="country-en">🇦🇱 Republic of Albania</span>
                   <span class="country-zh">🇦🇱 阿尔巴尼亚共和国</span>
                 </li>
-                <li data-country-id="andorra">
+                <li data-country-id="andorra" data-lat="42.507" data-lon="1.522">
                   <span class="country-en">🇦🇩 Principality of Andorra</span>
                   <span class="country-zh">🇦🇩 安道尔公国</span>
                 </li>
-                <li data-country-id="austria">
+                <li data-country-id="austria" data-lat="48.207" data-lon="16.369">
                   <span class="country-en">🇦🇹 Republic of Austria</span>
                   <span class="country-zh">🇦🇹 奥地利共和国</span>
                 </li>
-                <li data-country-id="azerbaijan">
+                <li data-country-id="azerbaijan" data-lat="40.4" data-lon="47.7">
                   <span class="country-en">🇦🇿 Republic of Azerbaijan</span>
                   <span class="country-zh">🇦🇿 阿塞拜疆共和国</span>
                 </li>
-                <li data-country-id="belgium">
+                <li data-country-id="belgium" data-lat="49.683" data-lon="5.816">
                   <span class="country-en">🇧🇪 Kingdom of Belgium</span>
                   <span class="country-zh">🇧🇪 比利时王国</span>
                 </li>
-                <li data-country-id="bosnia">
+                <li data-country-id="bosnia" data-lat="44.2" data-lon="17.7">
                   <span class="country-en">🇧🇦 Bosnia and Herzegovina</span>
                   <span class="country-zh">🇧🇦 波斯尼亚和黑塞哥维那</span>
                 </li>
-                <li data-country-id="bulgaria">
+                <li data-country-id="bulgaria" data-lat="42.7" data-lon="25.5">
                   <span class="country-en">🇧🇬 Republic of Bulgaria</span>
                   <span class="country-zh">🇧🇬 保加利亚共和国</span>
                 </li>
-                <li data-country-id="croatia">
+                <li data-country-id="croatia" data-lat="45.812" data-lon="15.979">
                   <span class="country-en">🇭🇷 Republic of Croatia</span>
                   <span class="country-zh">🇭🇷 克罗地亚共和国</span>
                 </li>
-                <li data-country-id="czechia">
+                <li data-country-id="czechia" data-lat="50.081" data-lon="14.427">
                   <span class="country-en">🇨🇿 Czech Republic</span>
                   <span class="country-zh">🇨🇿 捷克共和国</span>
                 </li>
-                <li data-country-id="denmark">
+                <li data-country-id="denmark" data-lat="55.676" data-lon="12.569">
                   <span class="country-en">🇩🇰 Kingdom of Denmark</span>
                   <span class="country-zh">🇩🇰 丹麦王国</span>
                 </li>
-                <li data-country-id="estonia">
+                <li data-country-id="estonia" data-lat="58.7" data-lon="25.0">
                   <span class="country-en">🇪🇪 Republic of Estonia</span>
                   <span class="country-zh">🇪🇪 爱沙尼亚共和国</span>
                 </li>
-                <li data-country-id="germany">
+                <li data-country-id="germany" data-lat="49.754" data-lon="6.638">
                   <span class="country-en">🇩🇪 Federal Republic of Germany</span>
                   <span class="country-zh">🇩🇪 德意志联邦共和国</span>
                 </li>
-                <li data-country-id="greece">
+                <li data-country-id="greece" data-lat="39.1" data-lon="22.4">
                   <span class="country-en">🇬🇷 Hellenic Republic</span>
                   <span class="country-zh">🇬🇷 希腊共和国</span>
                 </li>
-                <li data-country-id="hungary">
+                <li data-country-id="hungary" data-lat="47.498" data-lon="19.04">
                   <span class="country-en">🇭🇺 Hungary</span>
                   <span class="country-zh">🇭🇺 匈牙利</span>
                 </li>
-                <li data-country-id="iceland">
+                <li data-country-id="iceland" data-lat="64.9" data-lon="-18.6">
                   <span class="country-en">🇮🇸 Iceland</span>
                   <span class="country-zh">🇮🇸 冰岛</span>
                 </li>
-                <li data-country-id="ireland">
+                <li data-country-id="ireland" data-lat="53.1" data-lon="-8.0">
                   <span class="country-en">🇮🇪 Ireland</span>
                   <span class="country-zh">🇮🇪 爱尔兰</span>
                 </li>
-                <li data-country-id="kazakhstan">
+                <li data-country-id="kazakhstan" data-lat="48.0" data-lon="67.3">
                   <span class="country-en">🇰🇿 Republic of Kazakhstan</span>
                   <span class="country-zh">🇰🇿 哈萨克斯坦共和国</span>
                 </li>
-                <li data-country-id="latvia">
+                <li data-country-id="latvia" data-lat="56.9" data-lon="24.6">
                   <span class="country-en">🇱🇻 Republic of Latvia</span>
                   <span class="country-zh">🇱🇻 拉脱维亚共和国</span>
                 </li>
-                <li data-country-id="liechtenstein">
+                <li data-country-id="liechtenstein" data-lat="47.14" data-lon="9.521">
                   <span class="country-en">🇱🇮 Principality of Liechtenstein</span>
                   <span class="country-zh">🇱🇮 列支敦士登公国</span>
                 </li>
-                <li data-country-id="lithuania">
+                <li data-country-id="lithuania" data-lat="55.2" data-lon="23.9">
                   <span class="country-en">🇱🇹 Republic of Lithuania</span>
                   <span class="country-zh">🇱🇹 立陶宛共和国</span>
                 </li>
-                <li data-country-id="luxembourg">
+                <li data-country-id="luxembourg" data-lat="49.61" data-lon="6.131">
                   <span class="country-en">🇱🇺 Grand Duchy of Luxembourg</span>
                   <span class="country-zh">🇱🇺 卢森堡大公国</span>
                 </li>
-                <li data-country-id="monaco">
+                <li data-country-id="monaco" data-lat="43.739" data-lon="7.425">
                   <span class="country-en">🇲🇨 Principality of Monaco</span>
                   <span class="country-zh">🇲🇨 摩纳哥公国</span>
                 </li>
-                <li data-country-id="montenegro">
+                <li data-country-id="montenegro" data-lat="42.7" data-lon="19.2">
                   <span class="country-en">🇲🇪 Montenegro</span>
                   <span class="country-zh">🇲🇪 黑山</span>
                 </li>
-                <li data-country-id="netherlands">
+                <li data-country-id="netherlands" data-lat="52.09" data-lon="5.122">
                   <span class="country-en">🇳🇱 Kingdom of the Netherlands</span>
                   <span class="country-zh">🇳🇱 荷兰王国</span>
                 </li>
-                <li data-country-id="north_macedonia">
+                <li data-country-id="north_macedonia" data-lat="41.6" data-lon="21.7">
                   <span class="country-en">🇲🇰 Republic of North Macedonia</span>
                   <span class="country-zh">🇲🇰 北马其顿共和国</span>
                 </li>
-                <li data-country-id="poland">
+                <li data-country-id="poland" data-lat="52.23" data-lon="21.012">
                   <span class="country-en">🇵🇱 Republic of Poland</span>
                   <span class="country-zh">🇵🇱 波兰共和国</span>
                 </li>
-                <li data-country-id="romania">
+                <li data-country-id="romania" data-lat="45.9" data-lon="24.9">
                   <span class="country-en">🇷🇴 Romania</span>
                   <span class="country-zh">🇷🇴 罗马尼亚</span>
                 </li>
-                <li data-country-id="san_marino">
+                <li data-country-id="san_marino" data-lat="43.94" data-lon="12.46">
                   <span class="country-en">🇸🇲 Republic of San Marino</span>
                   <span class="country-zh">🇸🇲 圣马力诺共和国</span>
                 </li>
-                <li data-country-id="serbia">
+                <li data-country-id="serbia" data-lat="44.0" data-lon="20.9">
                   <span class="country-en">🇷🇸 Republic of Serbia</span>
                   <span class="country-zh">🇷🇸 塞尔维亚共和国</span>
                 </li>
-                <li data-country-id="slovakia">
+                <li data-country-id="slovakia" data-lat="48.146" data-lon="17.11">
                   <span class="country-en">🇸🇰 Slovak Republic</span>
                   <span class="country-zh">🇸🇰 斯洛伐克共和国</span>
                 </li>
-                <li data-country-id="slovenia">
+                <li data-country-id="slovenia" data-lat="46.051" data-lon="14.506">
                   <span class="country-en">🇸🇮 Republic of Slovenia</span>
                   <span class="country-zh">🇸🇮 斯洛文尼亚共和国</span>
                 </li>
-                <li data-country-id="switzerland">
+                <li data-country-id="switzerland" data-lat="46.948" data-lon="7.447">
                   <span class="country-en">🇨🇭 Swiss Confederation</span>
                   <span class="country-zh">🇨🇭 瑞士联邦</span>
                 </li>
-                <li data-country-id="turkey">
+                <li data-country-id="turkey" data-lat="39.0" data-lon="35.0">
                   <span class="country-en">🇹🇷 Republic of Turkiye</span>
                   <span class="country-zh">🇹🇷 土耳其共和国</span>
                 </li>
-                <li data-country-id="vatican">
+                <li data-country-id="vatican" data-lat="41.903" data-lon="12.453">
                   <span class="country-en">🇻🇦 Vatican City State</span>
                   <span class="country-zh">🇻🇦 梵蒂冈城国</span>
                 </li>
@@ -319,63 +332,63 @@
             <article class="card visited-continent-card is-asia is-wide">
               <h3><span class="continent-en">Asia</span><span class="continent-zh">亚洲</span></h3>
               <ul class="visited-country-list" role="list">
-                <li data-country-id="china">
+                <li data-country-id="china" data-lat="36.65" data-lon="117.12">
                   <span class="country-en">🇨🇳 People's Republic of China</span>
                   <span class="country-zh">🇨🇳 中华人民共和国</span>
                 </li>
-                <li data-country-id="cambodia">
+                <li data-country-id="cambodia" data-lat="12.7" data-lon="104.9">
                   <span class="country-en">🇰🇭 Kingdom of Cambodia</span>
                   <span class="country-zh">🇰🇭 柬埔寨王国</span>
                 </li>
-                <li data-country-id="hong_kong">
+                <li data-country-id="hong_kong" data-lat="22.282" data-lon="114.158">
                   <span class="country-en">🇭🇰 Hong Kong Special Administrative Region of the People's Republic of China</span>
                   <span class="country-zh">🇭🇰 中华人民共和国香港特别行政区</span>
                 </li>
-                <li data-country-id="indonesia">
+                <li data-country-id="indonesia" data-lat="-6.185" data-lon="106.825">
                   <span class="country-en">🇮🇩 Republic of Indonesia</span>
                   <span class="country-zh">🇮🇩 印度尼西亚共和国</span>
                 </li>
-                <li data-country-id="israel">
+                <li data-country-id="israel" data-lat="31.0" data-lon="34.8">
                   <span class="country-en">🇮🇱 State of Israel</span>
                   <span class="country-zh">🇮🇱 以色列国</span>
                 </li>
-                <li data-country-id="japan">
+                <li data-country-id="japan" data-lat="35.679" data-lon="139.766">
                   <span class="country-en">🇯🇵 Japan</span>
                   <span class="country-zh">🇯🇵 日本国</span>
                 </li>
-                <li data-country-id="jordan">
+                <li data-country-id="jordan" data-lat="31.2" data-lon="36.6">
                   <span class="country-en">🇯🇴 Hashemite Kingdom of Jordan</span>
                   <span class="country-zh">🇯🇴 约旦哈希姆王国</span>
                 </li>
-                <li data-country-id="lebanon">
+                <li data-country-id="lebanon" data-lat="33.9" data-lon="35.8">
                   <span class="country-en">🇱🇧 Lebanese Republic</span>
                   <span class="country-zh">🇱🇧 黎巴嫩共和国</span>
                 </li>
-                <li data-country-id="philippines">
+                <li data-country-id="philippines" data-lat="14.594" data-lon="120.981">
                   <span class="country-en">🇵🇭 Republic of the Philippines</span>
                   <span class="country-zh">🇵🇭 菲律宾共和国</span>
                 </li>
-                <li data-country-id="saudi">
+                <li data-country-id="saudi" data-lat="24.1" data-lon="45.1">
                   <span class="country-en">🇸🇦 Kingdom of Saudi Arabia</span>
                   <span class="country-zh">🇸🇦 沙特阿拉伯王国</span>
                 </li>
-                <li data-country-id="singapore">
+                <li data-country-id="singapore" data-lat="1.35" data-lon="103.82">
                   <span class="country-en">🇸🇬 Republic of Singapore</span>
                   <span class="country-zh">🇸🇬 新加坡共和国</span>
                 </li>
-                <li data-country-id="south_korea">
+                <li data-country-id="south_korea" data-lat="36.5" data-lon="127.9">
                   <span class="country-en">🇰🇷 Republic of Korea</span>
                   <span class="country-zh">🇰🇷 大韩民国</span>
                 </li>
-                <li data-country-id="thailand">
+                <li data-country-id="thailand" data-lat="15.9" data-lon="100.9">
                   <span class="country-en">🇹🇭 Kingdom of Thailand</span>
                   <span class="country-zh">🇹🇭 泰王国</span>
                 </li>
-                <li data-country-id="uzbekistan">
+                <li data-country-id="uzbekistan" data-lat="41.3" data-lon="64.6">
                   <span class="country-en">🇺🇿 Republic of Uzbekistan</span>
                   <span class="country-zh">🇺🇿 乌兹别克斯坦共和国</span>
                 </li>
-                <li data-country-id="turkmenistan">
+                <li data-country-id="turkmenistan" data-lat="39.1" data-lon="59.4">
                   <span class="country-en">🇹🇲 Turkmenistan</span>
                   <span class="country-zh">🇹🇲 土库曼斯坦</span>
                 </li>
@@ -393,6 +406,6 @@
       </div>
     </footer>
 
-    <script src="../assets/js/main.js?v=20260326-opt1" defer></script>
+    <script src="../assets/js/main.js?v=20261201-archive" defer></script>
   </body>
 </html>

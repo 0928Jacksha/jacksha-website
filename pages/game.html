@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#000000">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title data-i18n="page.meta_title">Borough Run | Jack Sha</title>
+    <meta
+      name="description"
+      content="Borough Run is an original playable urban-systems prototype set in a compact New York-inspired micro-district."
+      data-i18n-attr="content:page.meta_description"
+    />
+    <meta name="theme-color" content="#08090a" />
+    <link rel="canonical" href="https://jacksha.com/pages/game.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Jack Sha" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:title" content="Borough Run | Jack Sha" />
+    <meta
+      property="og:description"
+      content="Enter a compact, playable New York-inspired block built around movement, driving, and reactive street systems."
+    />
+    <meta property="og:url" content="https://jacksha.com/pages/game.html" />
+    <meta property="og:image" content="https://jacksha.com/assets/images/home-hero-optimized.jpg" />
+    <meta property="og:image:alt" content="Borough Run by Jack Sha" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Borough Run | Jack Sha" />
+    <meta
+      name="twitter:description"
+      content="An original playable New York micro-district by Jack Sha."
+    />
+    <meta name="twitter:url" content="https://jacksha.com/pages/game.html" />
+    <meta name="twitter:image" content="https://jacksha.com/assets/images/home-hero-optimized.jpg" />
+    <meta name="twitter:image:alt" content="Borough Run by Jack Sha" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Borough Run",
+        "alternateName": "纽约微街区",
+        "url": "https://jacksha.com/pages/game.html",
+        "description": "An original playable urban-systems prototype set in a compact New York-inspired micro-district.",
+        "author": {
+          "@type": "Person",
+          "name": "Jack Sha",
+          "alternateName": "Sha Mo"
+        },
+        "gamePlatform": "Web browser",
+        "inLanguage": ["en", "zh-CN"]
+      }
+    </script>
+    <link rel="stylesheet" href="../assets/css/main.css" />
+  </head>
+  <body data-page="game">
+    <a class="skip-link" href="#main" data-i18n="common.skip">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container">
+        <nav class="nav" aria-label="Main navigation" data-i18n-attr="aria-label:common.nav_aria">
+          <a href="../index.html" data-i18n="common.nav.home">Home</a>
+          <a href="./travel.html" data-i18n="common.nav.travel">Travel</a>
+          <a href="./photography.html" data-i18n="common.nav.photography">Photography</a>
+          <a href="./code/index.html" data-i18n="common.nav.code">Code</a>
+          <a href="./contact.html" data-i18n="common.nav.contact">Contact</a>
+          <div class="lang-toggle" role="group" aria-label="Language switch" data-i18n-attr="aria-label:common.lang_aria">
+            <button type="button" data-lang-switch="en" data-i18n="common.lang_en" aria-pressed="true">EN</button>
+            <button type="button" data-lang-switch="zh" data-i18n="common.lang_zh" aria-pressed="false">中文</button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="city-game-page">
+      <section class="city-game-hero" aria-labelledby="city-game-title">
+        <div class="container">
+          <p class="city-game-kicker" data-i18n="page.hero_kicker">Jack Sha Original Game</p>
+          <div class="city-game-title-row">
+            <h1 id="city-game-title" data-i18n="page.hero_title">Borough Run</h1>
+            <p data-i18n="page.hero_secondary_title">纽约微街区</p>
+          </div>
+          <p class="city-game-hero-intro" data-i18n="page.hero_intro">
+            A playable urban-systems prototype set inside a compact New York-inspired block.
+          </p>
+          <p class="city-game-edition" data-i18n="page.hero_edition">Prototype 01 · Web Edition</p>
+        </div>
+      </section>
+
+      <section class="city-game-shell" aria-labelledby="city-game-stage-title" data-city-game-root>
+        <div class="container city-game-shell-container">
+          <div class="city-game-stage-head">
+            <div>
+              <p class="city-game-stage-kicker" data-i18n="page.stage_kicker">Playable build</p>
+              <h2 id="city-game-stage-title" data-i18n="page.stage_title">Enter the micro-district</h2>
+            </div>
+            <div class="city-game-stage-status" role="status" aria-live="polite">
+              <span aria-hidden="true"></span>
+              <strong data-city-game-status data-i18n="page.status_ready">Ready</strong>
+            </div>
+          </div>
+
+          <div class="city-game-frame">
+            <div class="city-game-toolbar" aria-label="Game controls" data-i18n-attr="aria-label:page.toolbar_aria">
+              <p class="city-game-toolbar-mark">BOROUGH RUN / BR-01</p>
+              <div class="city-game-toolbar-actions">
+                <button
+                  id="city-game-pause"
+                  type="button"
+                  data-city-game-action="pause"
+                  aria-pressed="false"
+                  data-i18n-attr="aria-label:page.pause_aria"
+                >
+                  <span data-i18n="page.pause_button">Pause</span>
+                </button>
+                <button
+                  id="city-game-restart"
+                  type="button"
+                  data-city-game-action="restart"
+                  data-i18n-attr="aria-label:page.restart_aria"
+                >
+                  <span data-i18n="page.restart_button">Restart</span>
+                </button>
+                <button
+                  id="city-game-fullscreen"
+                  type="button"
+                  data-city-game-action="fullscreen"
+                  aria-pressed="false"
+                  data-i18n-attr="aria-label:page.fullscreen_aria"
+                >
+                  <span data-i18n="page.fullscreen_button">Fullscreen</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="city-game-viewport" data-city-game-fullscreen-target>
+              <canvas
+                id="city-game-canvas"
+                data-city-game-canvas
+                width="1280"
+                height="720"
+                tabindex="0"
+                role="application"
+                aria-label="Borough Run game canvas"
+                data-i18n-attr="aria-label:page.canvas_aria"
+              >
+                Borough Run requires a browser with canvas support.
+              </canvas>
+
+              <div id="city-game-start-overlay" class="city-game-start-overlay" data-city-game-start-overlay>
+                <div class="city-game-start-panel">
+                  <p class="city-game-start-kicker" data-i18n="page.start_kicker">A small city with moving parts</p>
+                  <h2 data-i18n="page.start_title">Enter the block</h2>
+                  <p data-i18n="page.start_body">
+                    Explore on foot, interact, drive, and test the paper blaster. The city begins only when you choose Start.
+                  </p>
+                  <dl class="city-game-control-guide">
+                    <div>
+                      <dt>WASD</dt>
+                      <dd data-i18n="page.control_move">Move / drive</dd>
+                    </div>
+                    <div>
+                      <dt>Mouse</dt>
+                      <dd data-i18n="page.control_aim">Aim</dd>
+                    </div>
+                    <div>
+                      <dt>E</dt>
+                      <dd data-i18n="page.control_interact">Enter / interact</dd>
+                    </div>
+                    <div>
+                      <dt>P · F</dt>
+                      <dd data-i18n="page.control_system">Pause / fullscreen</dd>
+                    </div>
+                  </dl>
+                  <button id="city-game-start" class="city-game-start-button" type="button" data-city-game-action="start">
+                    <span data-i18n="page.start_button">Start Borough Run</span>
+                  </button>
+                  <p class="city-game-start-note" data-i18n="page.start_note">No game assets run before this screen is opened.</p>
+                </div>
+              </div>
+
+              <div class="city-game-hud" data-city-game-hud aria-label="Game status" data-i18n-attr="aria-label:page.hud_aria">
+                <div class="city-game-hud-stat">
+                  <span data-i18n="page.hud_state_label">State</span>
+                  <strong id="city-game-state" data-city-game-state data-i18n="page.hud_state_default">On foot</strong>
+                </div>
+                <div class="city-game-hud-stat">
+                  <span data-i18n="page.hud_score_label">Score</span>
+                  <strong id="city-game-score" data-city-game-score>000</strong>
+                </div>
+                <div class="city-game-hud-stat">
+                  <span data-i18n="page.hud_health_label">Health</span>
+                  <strong id="city-game-health" data-city-game-health>100</strong>
+                </div>
+                <div class="city-game-hud-stat">
+                  <span data-i18n="page.hud_ammo_label">Paper rounds</span>
+                  <strong id="city-game-ammo" data-city-game-ammo>12</strong>
+                </div>
+                <div class="city-game-hud-objective">
+                  <span data-i18n="page.hud_objective_label">Objective</span>
+                  <strong id="city-game-objective" data-city-game-objective data-i18n="page.hud_objective_default">Explore the block</strong>
+                </div>
+              </div>
+
+              <div class="city-game-crosshair" aria-hidden="true"></div>
+
+              <div class="city-game-touch-controls" data-city-game-touch-controls aria-label="Touch controls" data-i18n-attr="aria-label:page.touch_controls_aria">
+                <div class="city-game-touch-dpad">
+                  <button type="button" class="is-up" data-city-game-control="up" data-key="KeyW" data-i18n-attr="aria-label:page.touch_up_aria"><span aria-hidden="true">↑</span></button>
+                  <button type="button" class="is-left" data-city-game-control="left" data-key="KeyA" data-i18n-attr="aria-label:page.touch_left_aria"><span aria-hidden="true">←</span></button>
+                  <button type="button" class="is-down" data-city-game-control="down" data-key="KeyS" data-i18n-attr="aria-label:page.touch_down_aria"><span aria-hidden="true">↓</span></button>
+                  <button type="button" class="is-right" data-city-game-control="right" data-key="KeyD" data-i18n-attr="aria-label:page.touch_right_aria"><span aria-hidden="true">→</span></button>
+                </div>
+                <div class="city-game-touch-actions">
+                  <button type="button" data-city-game-control="interact" data-key="KeyE"><span data-i18n="page.touch_interact">Use</span></button>
+                  <button type="button" class="is-fire" data-city-game-control="fire" data-key="Space"><span data-i18n="page.touch_fire">Fire</span></button>
+                </div>
+              </div>
+
+              <div class="city-game-pause-overlay" data-city-game-pause-overlay hidden>
+                <div>
+                  <p data-i18n="page.paused_kicker">Game state</p>
+                  <h2 data-i18n="page.paused_title">Paused</h2>
+                  <button id="city-game-resume" type="button" data-city-game-action="resume">
+                    <span data-i18n="page.resume_button">Resume</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="city-game-input-note" data-i18n="page.input_note">
+            Desktop: keyboard and mouse. Mobile: use the controls inside the game frame.
+          </p>
+          <div class="city-game-engine-note">
+            <strong data-i18n="page.engine_note_label">Engine path</strong>
+            <p data-i18n="page.engine_note_body">
+              This browser build validates the interaction loop now; a future Unity WebGL build can replace the canvas while preserving the page and control contract.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section city-game-brief" aria-labelledby="city-game-brief-title">
+        <div class="container">
+          <p class="city-game-stage-kicker" data-i18n="page.brief_kicker">Design direction</p>
+          <h2 id="city-game-brief-title" data-i18n="page.brief_title">A New York micro-district, not a city-sized promise.</h2>
+          <p class="meta city-game-brief-intro" data-i18n="page.brief_intro">
+            This original prototype concentrates the feel of a living block into a playable scale where movement, traffic, people, and interaction can be tested together.
+          </p>
+          <div class="grid grid-3 city-game-brief-grid">
+            <article>
+              <span>01</span>
+              <h3 data-i18n="page.brief_world_title">Street scale</h3>
+              <p data-i18n="page.brief_world_body">A dense block, readable landmarks, sidewalks, lanes, and several ways through.</p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3 data-i18n="page.brief_systems_title">Connected systems</h3>
+              <p data-i18n="page.brief_systems_body">Walking, driving, NPC movement, and simple interactions share one world.</p>
+            </article>
+            <article>
+              <span>03</span>
+              <h3 data-i18n="page.brief_physics_title">Physical response</h3>
+              <p data-i18n="page.brief_physics_body">Acceleration, friction, collisions, and clear feedback make each action legible.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer city-game-footer">
+      <div class="container">
+        <p data-i18n="page.footer">Borough Run — an original urban systems experiment by Jack Sha.</p>
+      </div>
+    </footer>
+
+    <script src="../assets/js/main.js" defer></script>
+    <script src="../assets/js/city-game.js" defer></script>
+  </body>
+</html>

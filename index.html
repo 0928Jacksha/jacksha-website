@@ -13,7 +13,7 @@
       name="description"
       content="Personal website of Jack Sha, focused on travel scale, photography, work, and ongoing learning."
     />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#f8f6f1" />
     <link rel="canonical" href="https://jacksha.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Jack Sha" />
@@ -88,9 +88,8 @@
         ]
       }
     </script>
-    <link rel="preload" as="image" href="./assets/images/home-ocean.jpg" media="(min-width: 901px)" />
-    <link rel="preload" as="image" href="./assets/images/home-ocean-mobile.jpg" media="(max-width: 900px)" />
     <link rel="stylesheet" href="./assets/css/main.css" />
+    <link rel="stylesheet" href="./assets/css/print-deck.css" />
   </head>
   <body data-page="home">
     <a class="skip-link" href="#main" data-i18n="common.skip">Skip to content</a>
@@ -111,52 +110,79 @@
     </header>
 
     <main id="main">
-      <section class="hero hero-home">
-        <div class="container">
-          <h1 data-i18n="page.hero_title">Jack Sha</h1>
-          <p class="meta" data-i18n="page.hero_intro">
-            A personal archive shaped by movement, observation, and perspective.
-          </p>
-          <div class="hero-home-actions" aria-label="Primary pathways">
-            <a class="hero-home-action is-primary" href="./pages/travel.html" data-i18n="page.hero_action_travel">Begin with Travel</a>
-            <a class="hero-home-action" href="./pages/photography.html" data-i18n="page.hero_action_photography">View Photography</a>
-            <a class="hero-home-action" href="./pages/code/index.html" data-i18n="page.hero_action_code">Open Code</a>
-            <a class="hero-home-action" href="./pages/contact.html" data-i18n="page.hero_action_contact">Open Contact</a>
+      <section class="archive-hero">
+        <div class="container archive-layout">
+          <div class="archive-intro">
+            <h1 data-i18n="page.hero_title">Jack Sha</h1>
+            <p data-i18n="page.hero_intro">A personal archive shaped by movement, observation, and perspective.</p>
+            <a class="archive-enter" href="#archive"><span data-i18n="page.archive_enter">Explore the archive</span><span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="print-deck" data-print-deck role="group" aria-label="Selected photographs" data-i18n-attr="aria-label:common.print_group">
+            <div class="print-stage">
+              <figure class="print-card" id="ocean">
+                <img src="./assets/images/home-ocean.jpg" width="2560" height="1440" alt="Rocky islands in a blue ocean beneath an open sky" draggable="false" decoding="async" srcset="./assets/images/home-ocean-mobile.jpg 1920w, ./assets/images/home-ocean.jpg 2560w" sizes="(max-width: 700px) 88vw, 58vw" fetchpriority="high">
+                <figcaption>Offshore</figcaption>
+              </figure>
+              <figure class="print-card" id="valley">
+                <img src="./assets/images/DSC00186-optimized.jpg" width="1800" height="1013" alt="Green valley with houses under steep mountain slopes" draggable="false" decoding="async" loading="lazy">
+                <figcaption>Field Settlement</figcaption>
+              </figure>
+              <figure class="print-card" id="harbor">
+                <img src="./assets/images/photo7-optimized.jpg" width="1600" height="638" alt="Cloudy skyline at dusk over the water" draggable="false" decoding="async" loading="lazy">
+                <figcaption>Harbor Weather</figcaption>
+              </figure>
+              <figure class="print-card" id="wake">
+                <img src="./assets/images/screenshot-2024-11-12-optimized.jpg" width="1800" height="1012" alt="Ocean wake trailing toward distant islands" draggable="false" decoding="async" loading="lazy">
+                <figcaption>Open Wake</figcaption>
+              </figure>
+            </div>
+            <div class="print-controls" hidden>
+              <div class="print-info" aria-live="polite" aria-atomic="true"><span class="print-count"></span><span class="print-title"></span></div>
+              <span class="print-hint" data-i18n="common.print_hint">Swipe or drag</span>
+              <div class="print-buttons">
+                <button type="button" data-step="-1" aria-label="Previous photograph" data-i18n-attr="aria-label:common.print_prev">←</button>
+                <button type="button" data-step="1" aria-label="Next photograph" data-i18n-attr="aria-label:common.print_next">→</button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="section section-emphasis section-home-preview">
+      <section id="archive" class="section section-emphasis section-home-preview">
         <div class="container">
           <h2 data-i18n="page.preview_title">Four Working Lines</h2>
           <p class="meta" data-i18n="page.preview_intro">
             Travel records scale. Photography records atmosphere. Code records systems. Perspective records meaning.
           </p>
-          <div class="grid grid-4">
-            <article class="card">
+          <div class="archive-index">
+            <a class="archive-row" href="./pages/travel.html">
               <h3 data-i18n="page.preview_travel_title">Travel</h3>
               <p class="meta" data-i18n="page.preview_travel_body">
                 Routes across continents, with attention to memory, movement, and context.
               </p>
-            </article>
-            <article class="card">
+              <span class="archive-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="archive-row" href="./pages/photography.html">
               <h3 data-i18n="page.preview_photography_title">Photography</h3>
               <p class="meta" data-i18n="page.preview_photography_body">
                 A restrained visual archive shaped by silence, distance, and light.
               </p>
-            </article>
-            <article class="card">
+              <span class="archive-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="archive-row" href="./pages/code/index.html">
               <h3 data-i18n="page.preview_code_title">Code</h3>
               <p class="meta" data-i18n="page.preview_code_body">
                 Public repositories, active systems, and a documentation-style workspace built from live GitHub data.
               </p>
-            </article>
-            <article class="card">
+              <span class="archive-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="archive-row" href="./pages/life.html">
               <h3 data-i18n="page.preview_perspective_title">Perspective</h3>
               <p class="meta" data-i18n="page.preview_perspective_body">
                 Reflections from long-range experience, and the systems behind places.
               </p>
-            </article>
+              <span class="archive-arrow" aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
       </section>
@@ -197,6 +223,53 @@
         </div>
       </section>
 
+      <section class="section section-game-home" aria-labelledby="borough-run-title">
+        <div class="container">
+          <div class="game-home-heading">
+            <p class="game-home-kicker" data-i18n="page.game_home_kicker">Original Game / Playable Prototype</p>
+            <h2 id="borough-run-title" data-i18n="page.game_home_title">Borough Run / 纽约微街区</h2>
+            <p class="meta" data-i18n="page.game_home_intro">
+              A compact New York sandbox built around movement, traffic, street-level encounters, and systems that react to one another.
+            </p>
+          </div>
+
+          <div class="game-home-layout">
+            <div class="game-home-preview" aria-hidden="true">
+              <div class="game-home-skyline">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="game-home-road"><span></span></div>
+              <p class="game-home-coordinate">40.7° N · 74.0° W</p>
+              <p class="game-home-preview-mark">BR / 01</p>
+            </div>
+
+            <div class="game-home-copy">
+              <div class="game-home-status">
+                <span data-i18n="page.game_home_status_label">Prototype 01</span>
+                <strong data-i18n="page.game_home_status_value">One block. Many routes.</strong>
+              </div>
+              <h3 data-i18n="page.game_home_body_title">A city slice made to be played.</h3>
+              <p class="meta" data-i18n="page.game_home_body">
+                Walk the block, take the wheel, meet pedestrians, and test a paper blaster in a tightly scoped original world.
+              </p>
+              <ul class="game-home-features" aria-label="Prototype features" data-i18n-attr="aria-label:page.game_home_features_aria">
+                <li data-i18n="page.game_home_feature_world">New York micro-district</li>
+                <li data-i18n="page.game_home_feature_drive">On-foot + driving</li>
+                <li data-i18n="page.game_home_feature_system">Reactive street systems</li>
+              </ul>
+              <div class="game-home-actions">
+                <a class="game-home-cta" href="./pages/game.html" data-i18n="page.game_home_cta">Enter Borough Run</a>
+                <span data-i18n="page.game_home_load_note">The game loads only after you open its page.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="section">
         <div class="container">
           <h2 data-i18n="page.overview_title">Continue Exploring</h2>
@@ -230,5 +303,6 @@
     </footer>
 
     <script src="./assets/js/main.js" defer></script>
+    <script src="./assets/js/print-deck.js" defer></script>
   </body>
 </html>

@@ -20,6 +20,10 @@
         lang_en: "EN",
         lang_zh: "中文",
         menu_open: "Menu",
+        print_group: "Selected photographs",
+        print_hint: "Swipe or drag",
+        print_prev: "Previous photograph",
+        print_next: "Next photograph",
         menu_close: "Close",
         nav: {
           home: "Home",
@@ -38,6 +42,7 @@
           hero_action_photography: "View Photography",
           hero_action_code: "Open Code",
           hero_action_contact: "Open Contact",
+          archive_enter: "Explore the archive",
           preview_title: "Four Working Lines",
           preview_intro: "Travel records scale. Photography records atmosphere. Code records systems. Perspective records meaning.",
           preview_travel_title: "Travel",
@@ -64,6 +69,21 @@
             "The strongest current work is surfaced first, while the full set remains browsable underneath.",
           code_home_primary_cta: "Open Code Workspace",
           code_home_secondary_cta: "View GitHub",
+          game_home_kicker: "Original Game / Playable Prototype",
+          game_home_title: "Borough Run / 纽约微街区",
+          game_home_intro:
+            "A compact New York sandbox built around movement, traffic, street-level encounters, and systems that react to one another.",
+          game_home_status_label: "Prototype 01",
+          game_home_status_value: "One block. Many routes.",
+          game_home_body_title: "A city slice made to be played.",
+          game_home_body:
+            "Walk the block, take the wheel, meet pedestrians, and test a paper blaster in a tightly scoped original world.",
+          game_home_features_aria: "Borough Run prototype features",
+          game_home_feature_world: "New York micro-district",
+          game_home_feature_drive: "On-foot + driving",
+          game_home_feature_system: "Reactive street systems",
+          game_home_cta: "Enter Borough Run",
+          game_home_load_note: "The game loads only after you open its page.",
           overview_title: "Continue Exploring",
           overview: {
             travel_title: "Travel",
@@ -83,8 +103,9 @@
           hero_intro: "I travel to see the world as it is, not as it is described.",
           visual_copy_a: "Once you leave, distance becomes quietly familiar",
           visual_copy_b: "And the way you see the world is never quite the same again.",
+          globe_jump: "Explore the globe",
           globe_title: "Travel Footprint",
-          globe_intro: "A focused globe of places I have visited, with a few locations that reshaped my perspective.",
+          globe_intro: "Drag to explore. Scroll or pinch to zoom. Choose a place to see it from 50 km above.",
           globe_panel_kicker: "Selected place",
           globe_panel_title_default: "Choose a location",
           globe_panel_body_default: "Hover to preview. Click to open a short note.",
@@ -114,6 +135,7 @@
           hero_intro: "Photographs made in transit, with attention to silence, distance, and passing human traces.",
           method_title: "Approach",
           method_note: "Each frame is chosen for rhythm before novelty.",
+          gallery_jump: "View selected works",
           gallery_title: "Selected Works",
           gallery_intro: "A sequenced edit from the larger archive, with slower transitions between anchor images.",
           gallery_enter_cta: "Enter Gallery",
@@ -167,6 +189,8 @@
           rain_hero_line: "Beyond Theory",
           breath_story_aria: "Transition into the real world",
           breath_story_line: "Connect with the real world",
+          breath_story_enter: "Enter",
+          breath_story_scroll_hint: "or scroll down",
           breath_story_image_alt: "A mountain lake beneath storm clouds with bright openings in the sky.",
           code_state_title: "Current View",
           code_state_intro: "Current values from GitHub.",
@@ -223,12 +247,77 @@
           flow_contact_cta: "Open Contact",
           footer: "Simple, personal, and still evolving."
         },
+        game: {
+          meta_title: "Borough Run | Jack Sha",
+          meta_description:
+            "Borough Run is an original playable urban-systems prototype set in a compact New York-inspired micro-district.",
+          hero_kicker: "Jack Sha Original Game",
+          hero_title: "Borough Run",
+          hero_secondary_title: "纽约微街区",
+          hero_intro: "A playable urban-systems prototype set inside a compact New York-inspired block.",
+          hero_edition: "Prototype 01 · Web Edition",
+          stage_kicker: "Playable build",
+          stage_title: "Enter the micro-district",
+          status_ready: "Ready",
+          toolbar_aria: "Game controls",
+          pause_aria: "Pause or resume Borough Run",
+          pause_button: "Pause",
+          restart_aria: "Restart Borough Run",
+          restart_button: "Restart",
+          fullscreen_aria: "Toggle fullscreen",
+          fullscreen_button: "Fullscreen",
+          canvas_aria: "Borough Run game canvas",
+          start_kicker: "A small city with moving parts",
+          start_title: "Enter the block",
+          start_body:
+            "Explore on foot, interact, drive, and test the paper blaster. The city begins only when you choose Start.",
+          control_move: "Move / drive",
+          control_aim: "Aim",
+          control_interact: "Enter / interact",
+          control_system: "Pause / fullscreen",
+          start_button: "Start Borough Run",
+          start_note: "No game assets run before this screen is opened.",
+          hud_aria: "Game status",
+          hud_state_label: "State",
+          hud_state_default: "On foot",
+          hud_score_label: "Score",
+          hud_health_label: "Health",
+          hud_ammo_label: "Paper rounds",
+          hud_objective_label: "Objective",
+          hud_objective_default: "Explore the block",
+          touch_controls_aria: "Touch controls",
+          touch_up_aria: "Move forward",
+          touch_left_aria: "Move left",
+          touch_down_aria: "Move backward",
+          touch_right_aria: "Move right",
+          touch_interact: "Use",
+          touch_fire: "Fire",
+          paused_kicker: "Game state",
+          paused_title: "Paused",
+          resume_button: "Resume",
+          input_note: "Desktop: keyboard and mouse. Mobile: use the controls inside the game frame.",
+          engine_note_label: "Engine path",
+          engine_note_body:
+            "This browser build validates the interaction loop now; a future Unity WebGL build can replace the canvas while preserving the page and control contract.",
+          brief_kicker: "Design direction",
+          brief_title: "A New York micro-district, not a city-sized promise.",
+          brief_intro:
+            "This original prototype concentrates the feel of a living block into a playable scale where movement, traffic, people, and interaction can be tested together.",
+          brief_world_title: "Street scale",
+          brief_world_body: "A dense block, readable landmarks, sidewalks, lanes, and several ways through.",
+          brief_systems_title: "Connected systems",
+          brief_systems_body: "Walking, driving, NPC movement, and simple interactions share one world.",
+          brief_physics_title: "Physical response",
+          brief_physics_body: "Acceleration, friction, collisions, and clear feedback make each action legible.",
+          footer: "Borough Run — an original urban systems experiment by Jack Sha."
+        },
         contact: {
           meta_title: "Contact | Jack Sha",
           hero_title: "Contact",
           hero_intro: "Minimal and open. Reach out if you want to talk.",
           elsewhere_title: "Elsewhere",
           email_title: "Email",
+          copy_button: "Copy address",
           email_copy_hint: "Click the email to copy.",
           email_copy_success: "Email copied.",
           email_copy_error: "Copy failed. Please copy it manually.",
@@ -263,6 +352,10 @@
         lang_en: "EN",
         lang_zh: "中文",
         menu_open: "菜单",
+        print_group: "精选摄影",
+        print_hint: "横滑或拖动",
+        print_prev: "上一张照片",
+        print_next: "下一张照片",
         menu_close: "关闭",
         nav: {
           home: "首页",
@@ -281,6 +374,7 @@
           hero_action_photography: "查看摄影",
           hero_action_code: "打开代码页",
           hero_action_contact: "进入联系",
+          archive_enter: "浏览个人档案",
           preview_title: "四条主线",
           preview_intro: "旅行记录尺度，摄影记录气氛，代码记录系统，视角记录意义。",
           preview_travel_title: "旅行",
@@ -304,6 +398,19 @@
           code_home_featured_body: "重点项目优先展示，完整项目集合仍然保留在下方可继续浏览。",
           code_home_primary_cta: "打开代码工作区",
           code_home_secondary_cta: "查看 GitHub",
+          game_home_kicker: "原创游戏 / 可玩原型",
+          game_home_title: "Borough Run / 纽约微街区",
+          game_home_intro: "一个围绕移动、交通、街头相遇与系统联动构建的紧凑纽约沙盒。",
+          game_home_status_label: "原型 01",
+          game_home_status_value: "一座街区，多条路线。",
+          game_home_body_title: "一块真正可以进入的城市切片。",
+          game_home_body: "步行穿过街区、进入车辆、观察行人，并用纸弹发射器测试这个尺度克制的原创世界。",
+          game_home_features_aria: "Borough Run 原型功能",
+          game_home_feature_world: "纽约微型街区",
+          game_home_feature_drive: "步行与驾驶",
+          game_home_feature_system: "会相互回应的街道系统",
+          game_home_cta: "进入 Borough Run",
+          game_home_load_note: "只有打开游戏页后，游戏才会开始加载。",
           overview_title: "继续探索",
           overview: {
             travel_title: "旅行",
@@ -323,8 +430,9 @@
           hero_intro: "我旅行，是为了看真实的世界，而不是被描述的世界",
           visual_copy_a: "读万卷书，",
           visual_copy_b: "行万里路",
+          globe_jump: "探索地球仪",
           globe_title: "旅行足迹",
-          globe_intro: "用一个克制的地球仪呈现我到访过的地点，以及几处真正改变我视角的坐标",
+          globe_intro: "拖动探索地球，滚轮或双指缩放。选择一个地点，即可从离地 50 公里处俯瞰。",
           globe_panel_kicker: "已选择地点",
           globe_panel_title_default: "选择一个地点",
           globe_panel_body_default: "悬停预览，点击查看简短记录",
@@ -354,6 +462,7 @@
           hero_intro: "在移动中拍下的影像，关注安静、距离与人留下的痕迹",
           method_title: "方法",
           method_note: "每一张都先服从节奏，再追求新奇。",
+          gallery_jump: "查看精选作品",
           gallery_title: "精选作品",
           gallery_intro: "从更完整归档中抽出的顺序编辑，让主图与过渡更有呼吸",
           gallery_enter_cta: "进入画廊",
@@ -406,6 +515,8 @@
           rain_hero_line: "从这里开始",
           breath_story_aria: "进入真实世界的过渡段落",
           breath_story_line: "连接真实的世界",
+          breath_story_enter: "点击进入",
+          breath_story_scroll_hint: "或向下滚动",
           breath_story_image_alt: "乌云下的山间湖面，云层中透出明亮的天光。",
           code_state_title: "当前视图",
           code_state_intro: "来自 GitHub 的当前数值。",
@@ -462,12 +573,73 @@
           flow_contact_cta: "进入联系页",
           footer: "保持简单，持续生长"
         },
+        game: {
+          meta_title: "Borough Run 纽约微街区 | 沙漠",
+          meta_description: "Borough Run 是一款原创可玩城市系统原型，地点设在一块纽约风格的紧凑微型街区。",
+          hero_kicker: "沙漠原创游戏",
+          hero_title: "Borough Run",
+          hero_secondary_title: "纽约微街区",
+          hero_intro: "一个发生在紧凑纽约风格街区中的可玩城市系统原型。",
+          hero_edition: "原型 01 · 网页版",
+          stage_kicker: "可玩版本",
+          stage_title: "进入微型街区",
+          status_ready: "准备就绪",
+          toolbar_aria: "游戏控制",
+          pause_aria: "暂停或继续 Borough Run",
+          pause_button: "暂停",
+          restart_aria: "重新开始 Borough Run",
+          restart_button: "重启",
+          fullscreen_aria: "切换全屏",
+          fullscreen_button: "全屏",
+          canvas_aria: "Borough Run 游戏画面",
+          start_kicker: "一座由多个系统共同运转的小城市",
+          start_title: "进入街区",
+          start_body: "步行探索、进行互动、驾驶车辆，并测试纸弹发射器。只有当你选择开始时，城市才会真正运行。",
+          control_move: "移动 / 驾驶",
+          control_aim: "瞄准",
+          control_interact: "进入 / 互动",
+          control_system: "暂停 / 全屏",
+          start_button: "开始 Borough Run",
+          start_note: "在打开这个界面前，游戏资源不会运行。",
+          hud_aria: "游戏状态",
+          hud_state_label: "状态",
+          hud_state_default: "步行中",
+          hud_score_label: "分数",
+          hud_health_label: "生命",
+          hud_ammo_label: "纸弹",
+          hud_objective_label: "目标",
+          hud_objective_default: "探索街区",
+          touch_controls_aria: "触控操作",
+          touch_up_aria: "向前移动",
+          touch_left_aria: "向左移动",
+          touch_down_aria: "向后移动",
+          touch_right_aria: "向右移动",
+          touch_interact: "互动",
+          touch_fire: "发射",
+          paused_kicker: "游戏状态",
+          paused_title: "已暂停",
+          resume_button: "继续",
+          input_note: "桌面端使用键盘与鼠标；移动端使用游戏画面内的触控按钮。",
+          engine_note_label: "引擎路线",
+          engine_note_body: "当前网页版先验证完整交互闭环；未来可由 Unity WebGL 构建替换画布，同时保留页面结构与控制协议。",
+          brief_kicker: "设计方向",
+          brief_title: "一块纽约微型街区，而不是一个空泛的整座城市承诺。",
+          brief_intro: "这个原创原型将真实街区的感受压缩到可玩的尺度，让移动、交通、行人和互动能够在同一个世界中被共同测试。",
+          brief_world_title: "街道尺度",
+          brief_world_body: "一块密集街区、清晰地标、人行道、车道，以及多条可以选择的路线。",
+          brief_systems_title: "系统联动",
+          brief_systems_body: "步行、驾驶、NPC 移动和基础互动共享同一个世界。",
+          brief_physics_title: "物理反馈",
+          brief_physics_body: "加速、摩擦、碰撞与清晰反馈，让每一次操作都容易理解。",
+          footer: "Borough Run — 沙漠的原创城市系统实验。"
+        },
         contact: {
           meta_title: "联系 | 沙漠",
           hero_title: "联系",
           hero_intro: "保持简洁，保持开放",
           elsewhere_title: "其他方式",
           email_title: "邮箱",
+          copy_button: "复制地址",
           email_copy_hint: "点击邮箱即可复制",
           email_copy_success: "邮箱已复制",
           email_copy_error: "复制失败，请手动复制",
@@ -633,6 +805,14 @@
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-controls", menu.id);
 
+    const homeLink = menu.querySelector('[data-i18n="common.nav.home"]');
+    if (homeLink) {
+      const brand = document.createElement("a");
+      brand.className = "nav-brand";
+      brand.href = homeLink.href;
+      brand.textContent = "Jack Sha";
+      nav.appendChild(brand);
+    }
     nav.appendChild(toggle);
     nav.appendChild(menu);
     nav.classList.add("has-mobile-menu");
@@ -661,8 +841,15 @@
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && nav.classList.contains("is-open")) {
         setMenuState(false);
+        toggle.focus();
       }
     });
+
+    function closeOutside(event) {
+      if (nav.classList.contains("is-open") && !nav.contains(event.target)) setMenuState(false);
+    }
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
 
     const closeOnDesktop = () => {
       if (window.innerWidth > 640) {
@@ -691,37 +878,6 @@
     window.addEventListener("scroll", requestUpdate, { passive: true });
     window.addEventListener("resize", requestUpdate);
     updateState();
-  }
-
-  function initRevealMotion() {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const targets = document.querySelectorAll(
-      ".hero h1, .hero .meta, .section h2, .section .card, .gallery-item, .gallery-full-item"
-    );
-
-    if (!targets.length) return;
-
-    targets.forEach((target, index) => {
-      target.classList.add("reveal-item");
-      target.style.setProperty("--reveal-delay", `${Math.min(index % 6, 5) * 38}ms`);
-    });
-
-    const observer = new IntersectionObserver(
-      (entries, io) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
-          io.unobserve(entry.target);
-        });
-      },
-      {
-        threshold: 0.14,
-        rootMargin: "0px 0px -8% 0px"
-      }
-    );
-
-    targets.forEach((target) => observer.observe(target));
   }
 
   function settleImageState(image, card) {
@@ -801,7 +957,8 @@
     fallback.style.left = "-9999px";
     fallback.style.top = "0";
     document.body.appendChild(fallback);
-    fallback.focus();
+    const previousFocus = document.activeElement;
+    fallback.focus({ preventScroll: true });
     fallback.select();
 
     let copied = false;
@@ -812,6 +969,7 @@
     }
 
     fallback.remove();
+    previousFocus?.focus({ preventScroll: true });
     return copied;
   }
 
@@ -822,8 +980,11 @@
     const emailCopyStatus = document.querySelector("[data-email-copy-status]");
     if (!emailCopyTrigger || !emailCopyStatus) return;
 
+    emailCopyTrigger.hidden = false;
+    let resetTimer;
+    let operation = 0;
+
     function setEmailCopyStatus(key, isError) {
-      if (!emailCopyStatus) return;
       emailCopyStatus.hidden = false;
       emailCopyStatus.classList.toggle("is-error", Boolean(isError));
       emailCopyStatus.setAttribute("data-i18n", key);
@@ -832,10 +993,17 @@
 
     emailCopyTrigger.addEventListener("click", async (event) => {
       event.preventDefault();
+      const current = ++operation;
+      clearTimeout(resetTimer);
       const emailValue = emailCopyTrigger.getAttribute("data-copy-email") || "";
       const copied = await copyTextToClipboard(emailValue);
+      if (current !== operation) return;
       if (copied) {
         setEmailCopyStatus("page.email_copy_success", false);
+        resetTimer = window.setTimeout(() => {
+          emailCopyStatus.removeAttribute("data-i18n");
+          emailCopyStatus.textContent = "";
+        }, 2400);
         return;
       }
       setEmailCopyStatus("page.email_copy_error", true);
@@ -1272,10 +1440,9 @@
     initTravelVisualFade();
     initPhotographyVisualBlend();
     initTravelGlobeLoader();
+    initContactEmailCopy();
     runWhenIdle(() => {
       initInlineGalleryImagePolish();
-      initRevealMotion();
-      initContactEmailCopy();
       initSocialCards();
     });
   });
