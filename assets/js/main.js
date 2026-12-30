@@ -19,6 +19,7 @@
         lang_aria: "Language switch",
         lang_en: "EN",
         lang_zh: "中文",
+        world_login: "Login",
         menu_open: "Menu",
         print_group: "Selected photographs",
         print_slideshow: "Photo slideshow",
@@ -352,6 +353,7 @@
         lang_aria: "语言切换",
         lang_en: "EN",
         lang_zh: "中文",
+        world_login: "登录",
         menu_open: "菜单",
         print_group: "精选摄影",
         print_slideshow: "摄影幻灯片",
@@ -774,6 +776,23 @@
     setStoredLanguage(nextLang);
     applyTranslations(nextLang);
     updateLanguageButtons(nextLang);
+    const login = document.querySelector(".nav .world-login");
+    if (login) login.href = "https://world.jacksha.com/#" + nextLang;
+  }
+
+  function initWorldLink() {
+    const languages = document.querySelector(".nav .lang-toggle");
+    if (!languages) return;
+
+    const tools = document.createElement("div");
+    tools.className = "nav-tools";
+    const login = document.createElement("a");
+    login.className = "world-login";
+    login.rel = "noreferrer noopener";
+    login.referrerPolicy = "no-referrer";
+    login.setAttribute("data-i18n", "common.world_login");
+    languages.before(tools);
+    tools.append(languages, login);
   }
 
   function initLanguageSystem() {
@@ -1467,6 +1486,7 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     if (!enforcePageVisibility()) return;
+    initWorldLink();
     initLanguageSystem();
     initMobileNav();
     initHeaderScrollState();

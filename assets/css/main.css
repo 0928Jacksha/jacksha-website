@@ -3869,3 +3869,33 @@ body.is-lightbox-open {
     border-bottom: 0;
   }
 }
+
+/* Keep the language controls and workspace link together in both menus. */
+.nav-tools {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav-tools .lang-toggle {
+  width: auto;
+  margin: 0;
+}
+.nav .world-login {
+  display: inline-flex;
+  align-items: center;
+  align-self: stretch;
+  width: auto;
+  line-height: 1;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  text-transform: none;
+}
+@media (max-width: 640px) {
+  .nav-tools {
+    margin: 8px 0 0;
+  }
+  .nav-menu .nav-tools .lang-toggle {
+    margin-top: 0;
+  }
+}
